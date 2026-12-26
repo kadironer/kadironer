@@ -210,8 +210,28 @@ def machine():
     save("toolbox.svg", W, H, "Vending machine of tools. Code: Swift, Flutter, Git. Design: Figma, Sketch, Adobe XD, Photoshop, Illustrator, After Effects, Canva", body, defs, css)
 
 
+# ---------------------------------------------------------------- visitor panel
+def visitors():
+    """Everything except the digits, which scripts/visitors.py fills in daily."""
+    W, H = 1200, 190
+    lamp = lambda x, d: f'''<g class="l" style="animation-delay:{d}s;transform-origin:{x}px 0"><path d="M{x} 0V34" stroke="#6a5f8f" stroke-width="4"/>
+<ellipse cx="{x}" cy="88" rx="46" ry="48" fill="{RED}" opacity=".6" filter="url(#glow)"/><ellipse cx="{x}" cy="88" rx="46" ry="48" fill="url(#lamp)"/>
+<path d="M{x - 38} 62Q{x} 72 {x + 38} 62M{x - 45} 82Q{x} 93 {x + 45} 82M{x - 44} 102Q{x} 113 {x + 44} 102M{x - 33} 121Q{x} 130 {x + 33} 121" fill="none" stroke="#7d0f2b" stroke-width="2.5" opacity=".7"/>
+<path d="M{x - 22} 36h44v9h-44zM{x - 22} 131h44v9h-44z" fill="#1a0b26"/><path d="M{x} 140V166" stroke="{AMBER}" stroke-width="5" stroke-linecap="round"/></g>'''
+    body = f'''<rect width="{W}" height="{H}" rx="18" fill="url(#sky)"/>{lamp(86, 0)}{lamp(1114, -2)}
+{text("WELCOME!", 180, 98, 58, fill="#ffd3e6", anchor="start", track=4)}
+{text("PROFILE VISITORS", 182, 136, 25, fill="#b9a9ea", anchor="start", track=2)}
+<rect x="516" y="36" width="512" height="118" rx="12" fill="{AMBER}" opacity=".4" filter="url(#glow)"/><rect x="516" y="36" width="512" height="118" rx="12" fill="#0c0620" stroke="{AMBER}" stroke-width="4"/>
+{{{{DIGITS}}}}'''
+    defs = f'''<linearGradient id="sky"><stop stop-color="#3a1159"/><stop offset=".5" stop-color="#140932"/><stop offset="1" stop-color="#3a1159"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#ffd08a"/><stop offset=".55" stop-color="#ff5a4d"/><stop offset="1" stop-color="#c81f45"/></radialGradient>'''
+    css = "@keyframes l{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}.l{animation:l 5s ease-in-out infinite}"
+    save("../scripts/visitors.template.svg", W, H, "{{COUNT}} profile visitors", body, defs, css)
+
+
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
     header()
     signs()
     machine()
+    visitors()

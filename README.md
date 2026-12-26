@@ -13,6 +13,6 @@
 
 <p><img src="assets/city.svg" width="100%" alt="My GitHub contributions from the last year as a night skyline, one building per week."></p>
 
-<p><img src="https://count.getloli.com/@:kadironer?theme=3d-num&padding=7&scale=1&align=top&pixelated=1&darkmode=auto" height="48" alt="Profile visitor counter"></p>
+<p><img src="assets/visitors.svg" width="100%" alt="Profile visitor counter"><img src="https://komarev.com/ghpvc/?username=kadironer" width="1" height="1" alt=""></p>
 
 </div>

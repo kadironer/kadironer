@@ -1,4 +1,4 @@
-name: Update contribution city
+name: Update profile artwork
 
 on:
   schedule:
@@ -17,10 +17,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USER: ${{ github.repository_owner }}
-      - name: Commit if the skyline changed
+      - run: python3 scripts/visitors.py
+      - name: Commit if anything changed
         run: |
-          git diff --quiet -- assets/city.svg && exit 0
+          git diff --quiet -- assets && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update contribution city" -- assets/city.svg
+          git commit -m "Update contribution city and visitor count" -- assets
           git push

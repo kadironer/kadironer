@@ -35,7 +35,7 @@ def layout(text, gap=26, space=60):
     return out, x - gap
 
 
-def tube(d, color, w=9, core="#fff", glow="glow"):
+def tube(d, color, w=9, core="#fff", glow="tube"):
     """One neon tube: halo, coloured glass, hot core."""
     s = 'fill="none" stroke-linecap="round" stroke-linejoin="round"'
     return (
@@ -45,8 +45,12 @@ def tube(d, color, w=9, core="#fff", glow="glow"):
     )
 
 
-GLOW = (
-    '<filter id="glow" x="-60%" y="-60%" width="220%" height="220%" filterUnits="objectBoundingBox">'
+_BLUR = (
     '<feGaussianBlur stdDeviation="13" result="a"/><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/>'
     '<feMerge><feMergeNode in="a"/><feMergeNode in="a"/><feMergeNode in="b"/></feMerge></filter>'
+)
+# "tube" uses a fixed box around one glyph, so narrow ones like 1 and I are not clipped
+GLOW = (
+    f'<filter id="glow" x="-60%" y="-60%" width="220%" height="220%">{_BLUR}'
+    f'<filter id="tube" x="-50" y="-70" width="180" height="220" filterUnits="userSpaceOnUse">{_BLUR}'
 )
