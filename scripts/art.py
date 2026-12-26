@@ -137,7 +137,7 @@ def header():
 <rect y="{G}" width="{W}" height="{H - G}" fill="url(#deep)"/><path d="M0 {G}H{W}" stroke="#3b2a78" stroke-width="2"/>
 <g fill="none" stroke="#bcb0ff" stroke-width="1.5">{ripples}</g>
 <g transform="translate({N(ox)} 150) scale({k})">{"".join(name)}</g>
-{text("iOS DEVELOPER & UI DESIGNER", 600, 308, 31, track=5)}
+{text("iOS DEVELOPER & UI&UX DESIGNER", 600, 308, 31, track=5)}
 {"".join(lines)}{person}
 <g stroke="#c9d6ff" stroke-width="1.4"><g class="r1">{r1}<g transform="translate(-78 560)">{r1}</g></g><g class="r2">{r2}<g transform="translate(-78 560)">{r2}</g></g></g></g>'''
     defs = f'''<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#080414"/><stop offset=".45" stop-color="#1a0b40"/><stop offset=".77" stop-color="#4c1466"/></linearGradient>
@@ -146,7 +146,7 @@ def header():
 <linearGradient id="deep" x2="0" y2="1"><stop stop-color="#090519" stop-opacity=".05"/><stop offset="1" stop-color="#090519" stop-opacity=".85"/></linearGradient>
 <filter id="wet" x="0" y="0" width="{W}" height="{H}" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".006 .11" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="34" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="3 2"/></filter>
 <clipPath id="c"><rect width="{W}" height="{H}" rx="18"/></clipPath>'''
-    save("header.svg", W, H, "Kadir Öner, iOS Developer and UI Designer, in neon above a rainy Tokyo street", body, defs, css)
+    save("header.svg", W, H, "Kadir Öner, iOS Developer and UI&amp;UX Designer, in neon above a rainy Tokyo street", body, defs, css)
 
 
 # ---------------------------------------------------------------- sign links

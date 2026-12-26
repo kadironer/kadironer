@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="Kadir Öner, iOS Developer & UI Designer. Neon signs above a rainy Tokyo street.">
+<img src="assets/header.svg" width="100%" alt="Kadir Öner, iOS Developer &amp; UI&amp;UX Designer. Neon signs above a rainy Tokyo street.">
 
 <a href="https://kadironer.dev"><img src="assets/sign-website.svg" width="15.5%" alt="Website: kadironer.dev"></a>
 <a href="https://dribbble.com/kadirr_oner"><img src="assets/sign-dribbble.svg" width="15.5%" alt="Dribbble"></a>
