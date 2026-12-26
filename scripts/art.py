@@ -157,7 +157,7 @@ def signs():
         ("behance", "作品", "Behance", "#4f8bff"),
         ("linkedin", "仕事", "LinkedIn", CYAN),
         ("medium", "文章", "Medium", "#5fe3a1"),
-        ("discord", "会話", "Discord", "#8f7dff"),
+        ("x", "発信", "X", "#8f7dff"),
     ]
     for i, (slug, kanji, label, c) in enumerate(items):
         body = f'''<path d="M46 0V22M134 0V22" stroke="#6a5f8f" stroke-width="5"/>
