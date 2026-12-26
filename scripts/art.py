@@ -19,7 +19,6 @@ F = pathlib.Path("C:/Windows/Fonts")
 FONTS = {
     "sign": instantiateVariableFont(TTFont(F / "bahnschrift.ttf"), {"wght": 600, "wdth": 90}),
     "mono": TTFont(F / "consolab.ttf"),
-    "jp": TTFont(F / "YuGothB.ttc", fontNumber=0),
 }
 PINK, CYAN, VIOLET, BLUE, AMBER, RED = "#ff2e88", "#29d9ff", "#a45cff", "#4d6bff", "#ffb454", "#ff4157"
 MOTION = "@media(prefers-reduced-motion:reduce){*{animation:none!important}}"
@@ -44,9 +43,9 @@ def text(s, x, y, size, font="sign", fill="#fff", anchor="middle", track=0, extr
 
 
 def vertical(s, cx, top, size, fill, step=None):
-    """Stack characters like a Japanese shop sign."""
+    """Stack letters down a tall shop sign."""
     step = step or size * 1.08
-    return "".join(text(c, cx, top + size * .88 + i * step, size, "jp", fill) for i, c in enumerate(s))
+    return "".join(text(c, cx, top + size * .88 + i * step, size, "sign", fill) for i, c in enumerate(s))
 
 
 def save(name, w, h, title, body, defs="", css=""):
@@ -85,8 +84,8 @@ def header():
         return (f'<g class="{cls}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" fill="{c}" opacity=".55" filter="url(#glow)"/>'
                 f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" fill="#12082b" stroke="{c}" stroke-width="4"/>{inner}</g>')
     signs = (
-        board(52, 44, 88, 346, PINK, vertical("未来を創る", 96, 58, 58, "#ffd3e6", 64))
-        + board(1060, 44, 88, 236, BLUE, vertical("技術者", 1104, 58, 58, "#d9e2ff", 64) + text("ENGINEER", 1104, 267, 16, fill="#d9e2ff"))
+        board(52, 44, 88, 346, PINK, vertical("DESIGN", 96, 54, 56, "#ffd3e6", 55))
+        + board(1060, 44, 88, 236, BLUE, vertical("CODE", 1104, 52, 56, "#d9e2ff", 55))
         + board(1052, 306, 104, 84, RED, text("OPEN", 1104, 342, 30, fill="#ffd9dd") + text("24/7", 1104, 375, 30, fill="#ffd9dd"), "buzz")
     )
     glyphs, w = layout("KADIR ÖNER")
@@ -151,19 +150,20 @@ def header():
 
 # ---------------------------------------------------------------- sign links
 def signs():
+    # Icons are drawn in a 100-unit box; {c} is the sign colour
     items = [
-        ("website", "本店", "kadironer.dev", AMBER),
-        ("dribbble", "意匠", "Dribbble", "#ff5c9d"),
-        ("behance", "作品", "Behance", "#4f8bff"),
-        ("linkedin", "仕事", "LinkedIn", CYAN),
-        ("medium", "文章", "Medium", "#5fe3a1"),
-        ("x", "発信", "X", "#8f7dff"),
+        ("website", '<path d="M30 28L8 50L30 72M70 28L92 50L70 72M58 18L42 82"/>', "kadironer.dev", AMBER),
+        ("dribbble", '<circle cx="50" cy="50" r="42"/><path d="M33 12Q66 46 71 86M9 42Q58 46 81 21M21 80Q42 45 91 55"/>', "Dribbble", "#ff5c9d"),
+        ("behance", '<path d="M6 20V80H28Q46 80 46 64Q46 49 28 49H6M28 49Q42 48 42 34Q42 20 26 20H6M58 58H94Q94 38 76 38Q58 38 58 59Q58 80 77 80Q88 80 93 71M64 22H88"/>', "Behance", "#4f8bff"),
+        ("linkedin", '<path d="M18 40V84M18 17h.1M42 84V40M42 62Q42 40 63 40Q84 40 84 62V84"/>', "LinkedIn", CYAN),
+        ("medium", '<g fill="{c}" stroke="none"><circle cx="28" cy="50" r="26"/><ellipse cx="70" cy="50" rx="13" ry="25"/><ellipse cx="93" cy="50" rx="5" ry="22"/></g>', "Medium", "#5fe3a1"),
+        ("x", '<path d="M14 12H32L86 88H68ZM84 12L55 45M44 56L16 88"/>', "X", "#8f7dff"),
     ]
-    for i, (slug, kanji, label, c) in enumerate(items):
+    for i, (slug, icon, label, c) in enumerate(items):
         body = f'''<path d="M46 0V22M134 0V22" stroke="#6a5f8f" stroke-width="5"/>
 <g class="s"><rect x="14" y="22" width="152" height="232" rx="12" fill="{c}" opacity=".5" filter="url(#glow)"/>
 <rect x="14" y="22" width="152" height="232" rx="12" fill="#12082b" stroke="{c}" stroke-width="5"/>
-{vertical(kanji, 90, 34, 78, c, 80)}
+<g transform="translate(40 64)" fill="none" stroke="{c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">{icon.replace("{c}", c)}</g>
 <path d="M14 206H166V242Q166 254 154 254H26Q14 254 14 242Z" fill="{c}"/>{text(label, 90, 238, 23 if len(label) > 10 else 28, fill="#12082b")}</g>'''
         css = f"@keyframes s{{0%,{70 + i * 3}%,{74 + i * 3}%,100%{{opacity:1}}{72 + i * 3}%{{opacity:.45}}}}.s{{animation:s {8 + i}s linear infinite}}"
         save(f"sign-{slug}.svg", 180, 276, label, body, css=css)
@@ -196,12 +196,12 @@ def machine():
     css = """@keyframes can{0%,8%,100%{transform:none}3%{transform:translateY(-9px)}}.can{animation:can 12s ease-in-out infinite}
 @keyframes btn{0%,9%{opacity:1}11%,100%{opacity:.28}}.btn{animation:btn 12s linear infinite both}"""
     body = f'''<rect width="{W}" height="{H}" rx="18" fill="#160c36"/><rect x="3" y="3" width="{W - 6}" height="{H - 6}" rx="16" fill="none" stroke="#4a3a8c" stroke-width="3"/>
-{text("自動販売機", 40, 62, 38, "jp", "#ffd3e6", "start", 4)}{text("TOOLBOX", 1160, 62, 38, fill=CYAN, anchor="end", track=5)}
+{text("TOOLBOX", 36, 62, 38, fill=CYAN, anchor="start", track=5)}{text("INSERT COFFEE", 1164, 60, 28, fill="#ffd3e6", anchor="end", track=3)}
 <rect x="32" y="86" width="350" height="210" rx="8" fill="url(#cold)"/><rect x="398" y="86" width="770" height="210" rx="8" fill="url(#hot)"/>
 <path d="M32 249H382M398 249H1168" stroke="#fff" stroke-width="7" opacity=".9"/>
 {"".join(out)}
-<rect x="32" y="344" width="350" height="34" rx="6" fill="#0a63d6"/>{text("つめたい", 50, 369, 22, "jp", anchor="start")}{text("CODE", 366, 369, 23, anchor="end", track=2)}
-<rect x="398" y="344" width="770" height="34" rx="6" fill="#d31f3c"/>{text("あたたかい", 416, 369, 22, "jp", anchor="start")}{text("DESIGN", 1152, 369, 23, anchor="end", track=2)}
+<rect x="32" y="344" width="350" height="34" rx="6" fill="#0a63d6"/>{text("CODE", 48, 369, 23, anchor="start", track=2)}{text("COLD", 366, 369, 23, anchor="end", track=2)}
+<rect x="398" y="344" width="770" height="34" rx="6" fill="#d31f3c"/>{text("DESIGN", 414, 369, 23, anchor="start", track=2)}{text("HOT", 1152, 369, 23, anchor="end", track=2)}
 <rect x="398" y="394" width="560" height="40" rx="8" fill="#070314" stroke="#4a3a8c" stroke-width="2"/><path d="M402 398H954L940 412H416Z" fill="#241650"/>
 <rect x="980" y="394" width="118" height="40" rx="6" fill="#070314" stroke="#4a3a8c" stroke-width="2"/>{text("24/7", 1039, 423, 25, "mono", "#ff6b7d")}
 <rect x="1118" y="394" width="50" height="40" rx="6" fill="#c9cfe6"/><path d="M1143 402V426" stroke="#160c36" stroke-width="5" stroke-linecap="round"/>'''
