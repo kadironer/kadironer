@@ -156,7 +156,7 @@ def signs():
         ("dribbble", '<circle cx="50" cy="50" r="42"/><path d="M33 12Q66 46 71 86M9 42Q58 46 81 21M21 80Q42 45 91 55"/>', "Dribbble", "#ff5c9d"),
         ("behance", '<path d="M6 20V80H28Q46 80 46 64Q46 49 28 49H6M28 49Q42 48 42 34Q42 20 26 20H6M58 58H94Q94 38 76 38Q58 38 58 59Q58 80 77 80Q88 80 93 71M64 22H88"/>', "Behance", "#4f8bff"),
         ("linkedin", '<path d="M18 40V84M18 17h.1M42 84V40M42 62Q42 40 63 40Q84 40 84 62V84"/>', "LinkedIn", CYAN),
-        ("medium", '<g fill="{c}" stroke="none"><circle cx="28" cy="50" r="26"/><ellipse cx="70" cy="50" rx="13" ry="25"/><ellipse cx="93" cy="50" rx="5" ry="22"/></g>', "Medium", "#5fe3a1"),
+        ("figma", '<path d="M50 6H35a14.7 14.7 0 0 0 0 29.4H50ZM50 6H65a14.7 14.7 0 0 1 0 29.4H50ZM50 35.4H35a14.7 14.7 0 0 0 0 29.4H50ZM50 64.8H35a14.7 14.7 0 1 0 15 14.7Z"/><circle cx="65" cy="50" r="14.7"/>', "Figma", "#5fe3a1"),
         ("x", '<path d="M14 12H32L86 88H68ZM84 12L55 45M44 56L16 88"/>', "X", "#8f7dff"),
     ]
     for i, (slug, icon, label, c) in enumerate(items):
